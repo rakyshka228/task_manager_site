@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Tracking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        :root {
+            --page-bg: #f3f7f3;
+            --ink: #20342c;
+            --muted: #65756c;
+            --line: #d7e2da;
+            --accent: #237453;
+            --accent-dark: #19583f;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--ink);
+            background-color: var(--page-bg);
+            background-image: linear-gradient(135deg, rgba(35, 116, 83, 0.035) 25%, transparent 25%), linear-gradient(315deg, rgba(35, 116, 83, 0.025) 25%, transparent 25%);
+            background-size: 32px 32px;
+        }
+
+        .site-nav {
+            background-color: #203b30;
+            box-shadow: 0 2px 12px rgba(24, 49, 37, 0.12);
+        }
+
+        .site-nav .nav-link {
+            color: #eef5ef;
+        }
+
+        .site-nav .nav-link:hover,
+        .site-nav .nav-link:focus {
+            color: #b8dfc7;
+        }
+
+        .create-page {
+            width: min(100% - 2rem, 760px);
+            margin: 3rem auto;
+            padding: clamp(1.25rem, 4vw, 2.5rem);
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--accent);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 16px 38px rgba(32, 59, 48, 0.08);
+        }
+
+        .create-heading {
+            margin-bottom: 1.75rem;
+        }
+
+        .create-eyebrow {
+            margin-bottom: 0.45rem;
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .create-heading h1 {
+            margin-bottom: 0.4rem;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2rem;
+        }
+
+        .create-heading > p:last-child {
+            margin-bottom: 0;
+            color: var(--muted);
+        }
+
+        .task-form p {
+            margin-bottom: 1.15rem;
+        }
+
+        .task-form label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .task-form .form-control {
+            border-color: #cbd8cf;
+            border-radius: 5px;
+            background-color: #fcfdfc;
+        }
+
+        .task-form .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.2rem rgba(35, 116, 83, 0.16);
+        }
+
+        .task-form .helptext {
+            display: block;
+            margin-top: 0.35rem;
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-create {
+            border-color: var(--accent);
+            color: #fff;
+            background-color: var(--accent);
+        }
+
+        .btn-create:hover,
+        .btn-create:focus {
+            border-color: var(--accent-dark);
+            color: #fff;
+            background-color: var(--accent-dark);
+        }
+
+        .btn-cancel {
+            border: 1px solid var(--line);
+            color: var(--ink);
+            background-color: #fff;
+        }
+
+        .btn-cancel:hover,
+        .btn-cancel:focus {
+            border-color: #aabbb0;
+            color: var(--ink);
+            background-color: #f3f7f3;
+        }
+
+        @media (max-width: 576px) {
+            .create-page {
+                margin: 1.25rem auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg site-nav">
+            <div class="container-fluid">
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="{% url 'tasks:task-list' %}">Home</a>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <form method="post" action="{% url 'tasks:logout' %}">
+                                    {% csrf_token %}
+                                    <button class="nav-link" type="submit">Logout</a>
+                                </form>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'tasks:login' %}">Login</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <footer></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
